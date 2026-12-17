@@ -801,14 +801,14 @@ def render_customer_portal_tab() -> None:
 
 def main() -> None:
     st.set_page_config(
-        page_title="Agent AI",
+        page_title="Query Link",
         page_icon="agent_icon.jpeg",
         layout="centered",
     )
     init_session_state()
     apply_editorial_css()
 
-    st.title("Agent AI")
+    st.title("Query Link")
     st.markdown(
         '<p class="editorial-subtitle">Tenant-isolated company policies & persistent customer memory powered by Hindsight and Groq.</p>',
         unsafe_allow_html=True,
