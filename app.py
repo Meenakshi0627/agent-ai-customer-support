@@ -712,11 +712,26 @@ def render_customer_portal_tab() -> None:
     for msg in thread:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
+            # <-- ఇక్కడ నుండి (లైన్ 715 ప్లేస్ లో) కొత్త కోడ్ మొదలవ్వాలి
 
+    photo_choice = st.radio(
+        "Product Photo:",
+        ["None", "Camera", "Upload Photo"],
+        horizontal=True,
+        key="cam_photo_choice"
+    )
+
+    product_photo = None
+    if photo_choice == "Camera":
+        product_photo = st.camera_input("Take photo", key="cam_input")
+    elif photo_choice == "Upload Photo":
+        product_photo = st.file_uploader("Upload photo", type=["png", "jpg", "jpeg"], key="photo_upload")
+
+    if product_photo is not None:
+        st.image(product_photo, caption="Product Photo", use_container_width=True)
     user_prompt = st.chat_input(f"Ask {company_id} support a question...")
     if not user_prompt:
-        return
-
+         return
     flagged_user = detect_sensitive_prompt(user_prompt)
     if flagged_user:
         st.warning(
