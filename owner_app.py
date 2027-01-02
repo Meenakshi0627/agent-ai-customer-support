@@ -4,6 +4,7 @@ import re
 import smtplib
 import time
 from email.message import EmailMessage
+from portal.owner_verification import render_owner_verification
 
 import requests
 import streamlit as st
@@ -379,7 +380,19 @@ def render_owner_portal() -> None:
 
     st.write("")
     owner_verified = render_owner_otp(owner_email)
-
+    if owner_verified:
+        owner_email_for_verify = (
+            st.session_state.get("owner_verified_email")
+            or owner_email
+            or ""
+        )
+        company_name_for_verify = st.session_state.get("company_name", "")
+        is_verified = render_owner_verification(
+            owner_email=owner_email_for_verify,
+            default_business_name=company_name_for_verify,
+        )
+        if not is_verified:
+            return
     st.write("")
     policies_text = st.text_area(
         "Company Products, FAQs, Return & Support Policies",
